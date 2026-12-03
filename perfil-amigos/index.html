@@ -112,7 +112,18 @@
       font-weight: 700;
     }
     .add:hover { background: #f0e4ff; }
-    .add .avatar { font-size: 1.55rem; line-height: 1; }
+    .add .avatar { position: relative; font-size: 1.55rem; line-height: 1; }
+    .add-badge {
+      position: absolute;
+      top: -7px;
+      right: -5px;
+      padding: 3px 5px;
+      border-radius: 999px;
+      background: #2455ba;
+      color: white;
+      font-size: .625rem;
+      font-weight: 750;
+    }
     .button {
       min-height: 42px;
       padding: 8px 15px;
@@ -187,8 +198,9 @@
       <h2 id="friends-title">Amigos</h2>
       <ul class="friend-list" id="friend-list">
         <li>
-          <button type="button" class="add" data-open="friend">
-            <span class="avatar" aria-hidden="true">+</span> Añadir amigo
+          <button type="button" class="add" data-open="friend" aria-label="Añadir amigo, 99+ notificaciones de ejemplo">
+            <span class="avatar" aria-hidden="true">+<span class="add-badge">99+</span></span>
+            <span>Añadir amigo</span>
           </button>
         </li>
       </ul>
@@ -245,7 +257,6 @@
       <h2 id="membership-title">Roblox Plus de prueba</h2>
       <button class="button close" type="button" data-close aria-label="Cerrar">×</button>
     </header>
-    <p>Simulación de una suscripción anual para este perfil de demostración.</p>
     <p id="membership-status" role="status"></p>
     <div class="actions"><button id="try-membership" class="button primary" type="button">Activar simulación</button></div>
   </dialog>
