@@ -36,7 +36,7 @@
 dialog{width:min(calc(100% - 28px),440px);margin:auto;max-height:calc(100% - 28px);overflow:auto;color:var(--ink);padding:21px;border:1px solid var(--line);border-radius:20px;background:var(--paper);box-shadow:0 14px 55px #06231966}dialog::backdrop{background:#0a241dc9}dialog h2{font-size:2rem;margin:0 0 8px}dialog p{margin-bottom:13px}dialog img{height:clamp(138px,29dvh,235px);object-fit:contain;padding:6px;background:radial-gradient(ellipse at center,#fff9e9,#e8efe3);border-radius:11px;margin-bottom:13px}.modal-actions{display:grid;gap:8px}.modal-actions button{width:100%}.emoji{font-size:2.2rem;margin-bottom:4px}.spin{width:38px;height:38px;border:4px solid #d4e1d5;border-top-color:var(--green);border-radius:50%;animation:spin .85s linear infinite;margin:1px auto 13px}.loading{text-align:center}.loading p{margin-bottom:0}.nav-list,.results{display:grid;gap:7px;padding:0;margin:12px 0;list-style:none}.nav-list button,.results button{width:100%}#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;margin:0;max-width:100vw;max-height:100dvh;border:none;background:transparent;padding:0}#confetti::backdrop{background:none}.blocked{min-height:100svh;max-width:460px;margin:auto;padding:30px;display:grid;align-content:center;gap:12px;text-align:center}
 @keyframes spin{to{transform:rotate(360deg)}}@keyframes unbox{0%{opacity:0;transform:translate(-50%,29px) scale(.25)}65%{opacity:1;transform:translate(-50%,-19px) scale(1.07)}100%{opacity:1;transform:translate(-50%,-10px) scale(1)}}@media(min-width:700px){.hero img{object-fit:contain}.hero{background:radial-gradient(ellipse,#365140,#112f25 70%)}}@media(max-width:345px){.intro h1{font-size:2.2rem}.card{padding:14px}.social{padding-inline:6px}}@media(prefers-reduced-motion:reduce){.spin,.gift-reveal{animation:none}.parcel{transition:none}}
 .avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
-#invite-progress{margin-top:14px}#invite-progress .progress-label{margin-bottom:6px}#confirm-share{width:100%;margin-top:10px}#share-fallback{display:block;margin-top:8px;text-align:center}
+#invite-progress{margin-top:14px}#invite-progress .progress-label{margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -92,7 +92,7 @@ dialog{width:min(calc(100% - 28px),440px);margin:auto;max-height:calc(100% - 28p
    <p>Encontraste la máquina de coser.</p>
    <img class="end-image prize-image" alt="Máquina de coser blanca con un moño rojo de regalo">
    <div id="invites">
-   <p>Para terminar de participar, comparte el sorteo con <strong>10 amigos o 10 grupos</strong> por WhatsApp o Messenger. Vuelve aquí y confirma cada envío.</p>
+   <p>Para terminar de participar, comparte el sorteo con <strong>10 amigos o 10 grupos</strong> por WhatsApp o Messenger. El progreso se actualiza al abrir la opción de compartir.</p>
    <div class="share-list">
     <button type="button" class="social wa" data-share="whatsapp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.198.297-.768.966-.941 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.76-1.653-2.058-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.199-.298.298-.496.099-.199.05-.372-.025-.521-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.372-.01-.57-.01-.199 0-.521.074-.793.372-.272.297-1.04 1.016-1.04 2.479 0 1.463 1.065 2.876 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.693.626.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 22.04h-.004a9.87 9.87 0 0 1-5.031-1.377l-.361-.214-3.741.981.999-3.648-.235-.375A9.86 9.86 0 0 1 2.166 12c.001-5.448 4.434-9.88 9.888-9.88a9.82 9.82 0 0 1 7.021 2.913 9.82 9.82 0 0 1 2.9 7.025c-.003 5.448-4.435 9.882-9.925 9.882M20.51 3.49A11.9 11.9 0 0 0 12.05 0C5.49 0 .153 5.336.15 11.896c0 2.097.548 4.145 1.588 5.95L.05 24l6.3-1.652a11.9 11.9 0 0 0 5.695 1.45h.005c6.559 0 11.897-5.337 11.9-11.898a11.84 11.84 0 0 0-3.44-8.41"/></svg> WhatsApp</button>
     <button type="button" class="social fb" data-share="messenger"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1C5.83 1 1 5.52 1 11.62c0 3.19 1.31 5.95 3.44 7.86.18.16.29.38.3.62l.06 1.95c.02.62.66 1.03 1.23.78l2.18-.96c.18-.08.39-.1.58-.05 1.01.28 2.09.42 3.21.42 6.17 0 11-4.52 11-10.62S18.17 1 12 1zm6.6 8.16-3.23 5.12a1.65 1.65 0 0 1-2.39.44l-2.57-1.93a.66.66 0 0 0-.8 0l-3.47 2.63c-.46.35-1.07-.21-.76-.7l3.23-5.12A1.65 1.65 0 0 1 11 9.16l2.57 1.93c.24.18.56.18.8 0l3.47-2.63c.46-.35 1.07.21.76.7z"/></svg> Messenger</button>
@@ -100,11 +100,10 @@ dialog{width:min(calc(100% - 28px),440px);margin:auto;max-height:calc(100% - 28p
    <div id="invite-progress" hidden>
     <div class="progress-label"><span id="invite-label" role="status"></span></div>
     <progress id="invite-bar" max="10" value="0" aria-labelledby="invite-label"></progress>
-    <button type="button" class="outline" id="confirm-share" hidden>Confirmar que envié la invitación</button>
-    <button type="button" class="text-btn" id="share-fallback" hidden>Elegir Messenger en el menú del teléfono</button>
    </div>
    </div>
-   <p class="fine" id="claim-pending" hidden>Completaste las diez confirmaciones. El organizador aún no ha habilitado el enlace de reclamación.</p>
+   <p class="fine">Si pulsas Atrás desde esta pantalla, abrirás el enlace final.</p>
+   <p class="fine" id="claim-pending" hidden>Completaste los diez pasos. El organizador aún no ha habilitado el enlace de reclamación.</p>
    <a class="primary red claim" id="claim" hidden>Reclamar premio <span aria-hidden="true">→</span></a>
   </section>
   <section class="card community" id="community" aria-labelledby="community-title">
@@ -169,7 +168,7 @@ dialog{width:min(calc(100% - 28px),440px);margin:auto;max-height:calc(100% - 28p
   // Pega la URL HTTPS de reclamación en finalUrl. Si publicUrl está vacía se comparte la dirección de esta página.
   const CONFIG = Object.freeze({
     mobileOnly: true,
-    finalUrl: "",
+    finalUrl: "https://www.google.com/",
     publicUrl: "",
   });
 
@@ -233,33 +232,46 @@ dialog{width:min(calc(100% - 28px),440px);margin:auto;max-height:calc(100% - 28p
   for (const img of all(".prize-image")) img.src = $("banner-image").getAttribute("src");
 
   const inviteKey = "temporada-diciembre-2026-invitaciones";
-  let invites = { count: 0, pending: "" };
+  let shareCount = 0;
+  let shareStarted = false;
   try {
     const record = JSON.parse(sessionStorage.getItem(inviteKey));
-    if (record && Number.isInteger(record.count) && record.count >= 0 && record.count <= 10 &&
-        ["", "whatsapp", "messenger"].includes(record.pending)) invites = record;
+    if (Number.isInteger(record?.count) && record.count >= 0 && record.count <= 10) {
+      shareCount = record.count;
+      shareStarted = Boolean(record.started || record.pending || shareCount);
+    }
   } catch {}
+  let activeShare = null;
+  let current = "home";
+  let reached = shareStarted ? 3 : 0;
 
   function renderInvites() {
-    const done = invites.count === 10;
+    const done = shareCount === 10;
     $("invites").hidden = done;
-    $("invite-progress").hidden = !(invites.pending || invites.count);
-    $("invite-label").textContent = invites.count + " de 10 envíos confirmados por ti";
-    $("invite-bar").value = invites.count;
-    $("confirm-share").hidden = !invites.pending || done;
-    $("share-fallback").hidden = invites.pending !== "messenger" || !navigator.share;
+    $("invite-progress").hidden = !shareStarted;
+    $("invite-label").textContent = shareCount + " de 10 pasos para compartir";
+    $("invite-bar").value = shareCount;
     $("claim").hidden = !done || !finalUrl;
     $("claim-pending").hidden = !done || !!finalUrl;
-    try { sessionStorage.setItem(inviteKey, JSON.stringify(invites)); } catch {}
+    try { sessionStorage.setItem(inviteKey, JSON.stringify({ count: shareCount, started: shareStarted })); } catch {}
   }
-  $("confirm-share").addEventListener("click", () => {
-    if (!invites.pending || invites.count >= 10) return;
-    invites = { count: invites.count + 1, pending: "" };
+  function advanceShare(attempt) {
+    if (!attempt || attempt !== activeShare || current !== "finish") return;
+    activeShare = null;
+    shareCount = Math.min(10, shareCount + 1);
     renderInvites();
+  }
+  function onShareDeparture() {
+    if (activeShare?.watchDeparture && Date.now() <= activeShare.deadline) advanceShare(activeShare);
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) onShareDeparture();
   });
+  window.addEventListener("pagehide", onShareDeparture);
+  // A new interaction on this page ends an earlier, uncompleted launch.
+  document.addEventListener("pointerdown", () => { activeShare = null; }, true);
+  document.addEventListener("keydown", () => { activeShare = null; }, true);
   renderInvites();
-  let current = "home";
-  let reached = invites.count || invites.pending ? 3 : 0;
   let questionIndex = 0;
   const responses = [];
   let attempts = 0;
@@ -271,6 +283,7 @@ dialog{width:min(calc(100% - 28px),440px);margin:auto;max-height:calc(100% - 28p
 
   function show(stage) {
     const inFlow = stage !== "home";
+    activeShare = null;
     current = stage;
     $("home").hidden = inFlow;
     $("flow").hidden = !inFlow;
@@ -515,17 +528,24 @@ dialog{width:min(calc(100% - 28px),440px);margin:auto;max-height:calc(100% - 28p
       return;
     }
     if (channel === "whatsapp" || channel === "messenger") {
-      if (current !== "finish" || invites.count >= 10) return;
-      invites.pending = channel;
+      if (current !== "finish" || shareCount >= 10) return;
+      const nativeShare = channel === "messenger" && typeof navigator.share === "function";
+      const attempt = { watchDeparture: !nativeShare, deadline: Date.now() + 15000 };
+      activeShare = attempt;
+      shareStarted = true;
       renderInvites();
-      const message = encodeURIComponent(text + "\n" + url);
       if (channel === "whatsapp") {
-        window.open("https://wa.me/?text=" + message, "_blank", "noopener,noreferrer");
+        window.open("https://wa.me/?text=" + encodeURIComponent(text + "\n" + url), "_blank", "noopener,noreferrer");
+      } else if (nativeShare) {
+        try {
+          await navigator.share({ title: shareTitle, text, url });
+          advanceShare(attempt);
+        } catch (error) {
+          if (activeShare === attempt) activeShare = null;
+          if (error.name !== "AbortError") $("invite-label").textContent = "Este navegador no pudo abrir el menú para compartir.";
+        }
       } else {
-        const target = /Android/i.test(navigator.userAgent)
-          ? "intent:#Intent;action=android.intent.action.SEND;type=text/plain;package=com.facebook.orca;S.android.intent.extra.TEXT=" + message + ";end"
-          : "fb-messenger://share/?link=" + encodeURIComponent(url);
-        window.location.assign(target);
+        window.location.assign("fb-messenger://share/?link=" + encodeURIComponent(url));
       }
       return;
     }
@@ -539,14 +559,6 @@ dialog{width:min(calc(100% - 28px),440px);margin:auto;max-height:calc(100% - 28p
     }
     showShareDialog("Copia y comparte el contenido donde prefieras.", [text, url].filter(Boolean).join("\n"));
   }
-
-  $("share-fallback").addEventListener("click", async () => {
-    try {
-      await navigator.share({ title: shareTitle, url: publicLink() });
-    } catch (error) {
-      if (error.name !== "AbortError") $("invite-label").textContent = "Este navegador no pudo abrir el menú para compartir.";
-    }
-  });
 
   function openInfo(id) {
     $("info-title").textContent = info[id].title;
@@ -649,6 +661,12 @@ dialog{width:min(calc(100% - 28px),440px);margin:auto;max-height:calc(100% - 28p
   });
 
   window.addEventListener("popstate", (event) => {
+    if (current === "finish" && event.state?.stage !== "finish" && finalUrl) {
+      activeShare = null;
+      current = "home";
+      window.location.replace(finalUrl);
+      return;
+    }
     stopLoading();
     if (found && revealTimer) {
       clearTimeout(revealTimer);
