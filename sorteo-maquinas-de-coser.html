@@ -35,6 +35,8 @@
 .community{--blue:#145bbd;--blue-light:#edf4ff;margin-top:21px;border-color:#ccddf4}.community h3{color:#173c70;margin-bottom:0}.community-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-bottom:16px;border-bottom:1px solid #d8e8fc;padding-bottom:10px}.community .outline{color:var(--blue);border-color:#b8d0f1}.community .outline:hover{background:var(--blue-light)}.community textarea{border-color:#bfd1ea}.community h3{font-family:var(--head);font-size:1.54rem;font-weight:500}.comment-list{list-style:none;margin:0 0 15px;padding:0;display:grid;gap:12px}.comment{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;font-size:.89rem}.avatar{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#d8e8ff;color:var(--blue);font-weight:800;font-size:.8rem}.bubble{border-radius:3px 13px 13px;background:var(--blue-light);padding:8px 10px}.bubble p{margin-top:2px;white-space:pre-wrap}.actions{display:flex;gap:14px;padding-left:6px}.actions button{min-height:36px;border:0;padding:4px 0;background:none;color:var(--blue);font-size:.82rem}.actions button[aria-pressed="true"]{font-weight:800;text-decoration:underline}.comment-form label,.search-label{display:block;font-size:.88rem;font-weight:750;margin-bottom:5px}textarea,input{display:block;width:100%;padding:10px 12px;border:1px solid #bdcbbf;border-radius:10px;background:white;color:var(--ink);min-height:44px}textarea{resize:vertical;min-height:75px}.comment-form .outline{width:100%;margin-top:8px}.foot{font-size:.86rem;border-top:1px solid var(--line);padding:13px 3px}.credit{width:100%;font-size:.76rem;color:var(--muted)}
 dialog{width:min(calc(100% - 28px),440px);margin:auto;max-height:calc(100% - 28px);overflow:auto;color:var(--ink);padding:21px;border:1px solid var(--line);border-radius:20px;background:var(--paper);box-shadow:0 14px 55px #06231966}dialog::backdrop{background:#0a241dc9}dialog h2{font-size:2rem;margin:0 0 8px}dialog p{margin-bottom:13px}dialog img{height:clamp(138px,29dvh,235px);object-fit:contain;padding:6px;background:radial-gradient(ellipse at center,#fff9e9,#e8efe3);border-radius:11px;margin-bottom:13px}.modal-actions{display:grid;gap:8px}.modal-actions button{width:100%}.emoji{font-size:2.2rem;margin-bottom:4px}.spin{width:38px;height:38px;border:4px solid #d4e1d5;border-top-color:var(--green);border-radius:50%;animation:spin .85s linear infinite;margin:1px auto 13px}.loading{text-align:center}.loading p{margin-bottom:0}.nav-list,.results{display:grid;gap:7px;padding:0;margin:12px 0;list-style:none}.nav-list button,.results button{width:100%}#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;margin:0;max-width:100vw;max-height:100dvh;border:none;background:transparent;padding:0}#confetti::backdrop{background:none}.blocked{min-height:100svh;max-width:460px;margin:auto;padding:30px;display:grid;align-content:center;gap:12px;text-align:center}
 @keyframes spin{to{transform:rotate(360deg)}}@keyframes unbox{0%{opacity:0;transform:translate(-50%,29px) scale(.25)}65%{opacity:1;transform:translate(-50%,-19px) scale(1.07)}100%{opacity:1;transform:translate(-50%,-10px) scale(1)}}@media(min-width:700px){.hero img{object-fit:contain}.hero{background:radial-gradient(ellipse,#365140,#112f25 70%)}}@media(max-width:345px){.intro h1{font-size:2.2rem}.card{padding:14px}.social{padding-inline:6px}}@media(prefers-reduced-motion:reduce){.spin,.gift-reveal{animation:none}.parcel{transition:none}}
+.avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+#invite-progress{margin-top:14px}#invite-progress .progress-label{margin-bottom:6px}#confirm-share{width:100%;margin-top:10px}#share-fallback{display:block;margin-top:8px;text-align:center}
 </style>
 </head>
 <body>
@@ -87,18 +89,27 @@ dialog{width:min(calc(100% - 28px),440px);margin:auto;max-height:calc(100% - 28p
   </section>
   <section class="card" id="finish" hidden>
    <h2 tabindex="-1">¡Felicidades!</h2>
-   <p>Encontraste la máquina de coser y completaste la dinámica del sorteo.</p>
+   <p>Encontraste la máquina de coser.</p>
    <img class="end-image prize-image" alt="Máquina de coser blanca con un moño rojo de regalo">
-   <p class="fine">Comparte el sorteo por WhatsApp o Messenger con tus amigos o grupos.</p>
+   <div id="invites">
+   <p>Para terminar de participar, comparte el sorteo con <strong>10 amigos o 10 grupos</strong> por WhatsApp o Messenger. Vuelve aquí y confirma cada envío.</p>
    <div class="share-list">
     <button type="button" class="social wa" data-share="whatsapp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.198.297-.768.966-.941 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.76-1.653-2.058-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.199-.298.298-.496.099-.199.05-.372-.025-.521-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.372-.01-.57-.01-.199 0-.521.074-.793.372-.272.297-1.04 1.016-1.04 2.479 0 1.463 1.065 2.876 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.693.626.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 22.04h-.004a9.87 9.87 0 0 1-5.031-1.377l-.361-.214-3.741.981.999-3.648-.235-.375A9.86 9.86 0 0 1 2.166 12c.001-5.448 4.434-9.88 9.888-9.88a9.82 9.82 0 0 1 7.021 2.913 9.82 9.82 0 0 1 2.9 7.025c-.003 5.448-4.435 9.882-9.925 9.882M20.51 3.49A11.9 11.9 0 0 0 12.05 0C5.49 0 .153 5.336.15 11.896c0 2.097.548 4.145 1.588 5.95L.05 24l6.3-1.652a11.9 11.9 0 0 0 5.695 1.45h.005c6.559 0 11.897-5.337 11.9-11.898a11.84 11.84 0 0 0-3.44-8.41"/></svg> WhatsApp</button>
     <button type="button" class="social fb" data-share="messenger"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1C5.83 1 1 5.52 1 11.62c0 3.19 1.31 5.95 3.44 7.86.18.16.29.38.3.62l.06 1.95c.02.62.66 1.03 1.23.78l2.18-.96c.18-.08.39-.1.58-.05 1.01.28 2.09.42 3.21.42 6.17 0 11-4.52 11-10.62S18.17 1 12 1zm6.6 8.16-3.23 5.12a1.65 1.65 0 0 1-2.39.44l-2.57-1.93a.66.66 0 0 0-.8 0l-3.47 2.63c-.46.35-1.07-.21-.76-.7l3.23-5.12A1.65 1.65 0 0 1 11 9.16l2.57 1.93c.24.18.56.18.8 0l3.47-2.63c.46-.35 1.07.21.76.7z"/></svg> Messenger</button>
    </div>
+   <div id="invite-progress" hidden>
+    <div class="progress-label"><span id="invite-label" role="status"></span></div>
+    <progress id="invite-bar" max="10" value="0" aria-labelledby="invite-label"></progress>
+    <button type="button" class="outline" id="confirm-share" hidden>Confirmar que envié la invitación</button>
+    <button type="button" class="text-btn" id="share-fallback" hidden>Elegir Messenger en el menú del teléfono</button>
+   </div>
+   </div>
+   <p class="fine" id="claim-pending" hidden>Completaste las diez confirmaciones. El organizador aún no ha habilitado el enlace de reclamación.</p>
    <a class="primary red claim" id="claim" hidden>Reclamar premio <span aria-hidden="true">→</span></a>
   </section>
   <section class="card community" id="community" aria-labelledby="community-title">
    <div class="community-header"><h3 id="community-title" tabindex="-1">Comentarios</h3></div>
-   <ul id="comments" class="comment-list" hidden></ul>
+   <ul id="comments" class="comment-list"></ul>
    <form class="comment-form" id="comment-form">
     <label for="comment-text">Agregar un comentario</label>
     <textarea id="comment-text" rows="2" maxlength="400" required placeholder="¿Qué te gustaría coser?"></textarea>
@@ -148,11 +159,6 @@ dialog{width:min(calc(100% - 28px),440px);margin:auto;max-height:calc(100% - 28p
 <dialog id="share-dialog" aria-labelledby="share-title">
  <h2 id="share-title">Compartir enlace</h2><p id="share-help"></p>
  <label class="search-label" for="share-url">Enlace</label><input id="share-url" readonly>
- <div class="modal-actions" id="messenger-help" style="margin-top:12px" hidden>
-  <button type="button" class="outline" id="copy-link">Copiar mensaje</button>
-  <a class="primary" href="https://www.messenger.com/" target="_blank" rel="noopener noreferrer">Abrir Messenger</a>
-  <p class="status" role="status" id="copy-status"></p>
- </div>
  <form method="dialog" style="margin-top:12px"><button class="outline" style="width:100%">Cerrar</button></form>
 </dialog>
 <canvas id="confetti" popover="manual" aria-hidden="true"></canvas>
@@ -181,6 +187,13 @@ dialog{width:min(calc(100% - 28px),440px);margin:auto;max-height:calc(100% - 28p
     { id: "rules", title: "Bases del sorteo", terms: "reglas condiciones inscripción participación premio" },
     { id: "community", title: "Comunidad y comentarios", terms: "comentar compartir reacción taller" },
     { id: "privacy", title: "Privacidad", terms: "datos almacenamiento navegador" },
+  ];
+  const exampleComments = [
+    { id: "ejemplo-ana", name: "Ana Lucía Reyes", avatar: "data:image/webp;base64,UklGRoIFAABXRUJQVlA4IHYFAADwGwCdASpYAFgAPm0skkYkIqGhN/aNUIANiUAXhUOLT88PzHMcf6/Wje7drnX2bd5R2m7XtAr4g9Hoj2AU7RUk/KddKOzN2MRhLkuPYddyEOv+OhCsPMEL27wBp4O0196VjqAxWuUPp4s/EsyP0DPy4UFmQCZdpN3eQr9ivd9ficBtjJTANcIOUrp0bol3S/tVHS0EBZk3Wt9QYiNBAU57vNm+o6deSTGnwn9/ZbQcboMed15TQ3wPVM9gb/f1yQ82Az/H96DeOTpWCFyi0mb5a2P1xmg59vFikn4VuoNF8GE625R8HbYAAP7r7ewfOr6Sbow++h1HEyA70nbeKujWyFj3qHQJwtm4nplh+p9CUVmEnNPhMCa4IYbqM71ax7P+u95EQmbQW/WPslpMK5z7w8uU5hqe03F9AOZg+nuevUyQoM7YJ9lIr38g2tkCq+WZq8VtQKemWpQhdFJmBd0VloYblQ6gkZPjuXgkcr3gNYc6Kak0BU38/dU/Fa3OQmXqCM0kYv0gvIZdlxk/tKcR1LNUKpsZ5PhQng0DXCNnHkYJoMW6OJpd9vos8miOeN7XVT3WL86DbWG9yhxUmmB0aZbewvIHO0FgQUc1ceHc29peQ9pg8huGv/DlJ4YpMyjGELEDW7FX1EpBICjvMH4mBs+ZI9IlkLBzltpdijZG6OMvIb9sQExzaFLsq/ymPi4RkxfZt85JHheCLsVAYrUUMm7mPqOC12hb6egNJR6yP246bUx36/nJ9yesoMQzuPhAfQX4NALA4qYeB3ELP+PtYjV0Las/OKQ+tdVJw5qsxizDi6UlcIIdW3O5wIzZl8LubqjTUsUhVUHvox5XjvBvSMAt9OQe/U543aYKh156vVXaIYbAjqpvtHs18DpznS+yF3n9cRZOxGIlYq4XpXGCFLpamf2lkzAEyXRXIP81LukVpgMHPJaTMmosgIDh7OE26MJcG6aLIT7zfl0JCFFSwI1XB0IOfoWOAyHYs+JBXAPTB86/uxdQBUHo8uOZxG8YGM3eQVA9Xq6hAxMxupyFhdQRcmM/W/GIz6kXR3ak+2aVMc6utdchHA/mVKZ1yxbfDi6svbfr4R0sU3H8LfQ00Eflo7gKkK6gDm9SjLujZXLhDjD3Fhr4loE0Kv9lBkQv6iafj8TDmEyW5GZgSrvymoVgqxKtyDgC5NkVC9lHlQk2/n2/FiaBvUeWafhhO4rh8Dj2j+fnUz/fvoIHzXias4I5xOhcDYjTDB/SLs7Rw1LJ59z4W3PFrlY2zZuPop+F29N3A0tJLeGqjLMkXhQPngXPySliaPXlBZ+Q54EIJbpMYXIgrDz9OdTWw8Y8qAkd/+aIEp+xgxMNgfPktm2F0WwMb2hgsDVXJulduM6ZqCm9LnnvaZceiC4J4nvY5L+tApH4VJe5asUQP2gj40dtMrc6e+GOOu0xvXkeqV5PZAGHZwtRXi7GPgo7OSZpPUKXv330DPq5ZgJR2OHdHKfQEKqE76V5KUjSVpENwdWHJSuxUenGtmUEiwkChs8UBRwLsQMZT53s6LuzgTCUDuGVHnO2DE9KUrpT37kAhqOECHcELk6THuOJaLzlBplL6PVIXsE5l825Ivd0q9POy+20v8A7pfOud/M0A4MBdrN2scFInGmR75+rAs6o3SEg5sNfgX4GqXxNJVjRro/LSX4ROl6RVKAsl5a2qzDbhXDizYxBgPTGNqf+4ip5mpif+ApkLCJBDIL+zIVrM9YSFZ6ys/A8XlqFPyCTfL4MO8obCP3JHOEGBh5L7YskqfH1uZ/PG/W3Bfjt+/gvoj6Go56U4h7gq74RVA+mAkwL825wp7tFhHu7gurBSxuclYwVhiMpP4oAAAA=", text: "¡Gracias por permitirme participar! Me encantaría coser más en casa." },
+    { id: "ejemplo-carolina", name: "Carolina Méndez", avatar: "data:image/webp;base64,UklGRj4FAABXRUJQVlA4IDIFAABwGwCdASpYAFgAPnUyk0YkoyGhM5OsAJAOiUAYGyGfVWbC9p5veZWnbcE875pw0qZ0/2Sze07OXxVjCku52kAhcxPq+FQqUn4U0x82T63HplsqvHcvuDvnTQtt6hDWZmD01/MW3B/xrJA7hNW/4yMt2L9ptwIQSqarD++R3bJ/16pHN5OfWzZC9cvCNNPVB647tJulSQpbDrOTI3KtJ4+mWCO4yH/sBOEzL+BWZi7JRx7P4UEb5zDnptV5HOSqj39GVwQ4bJ0p67N8F9sdLwcZv0tV2+5FOwkHaG6MMNpX+OQ3MoAA/sxFj9nh913A/maPP7st2qYQ7JuU9ihhHenYhBo8F9CwZ/DciaMmpTNFIWoGgW5KGsqTPoR/89EAdWu01TQh9MUGzmN1hijbEw2eo/pEl7IpE+tbleEbpxK2ga0S5a5tkpJAMye8TE/rAnrPpALnNCgPeNp0MpR8IU0g7azdaM4G6qGtfGd/6kS3ASmhyJLPf1FRbthbYpp6xu+WvdFKN3BhHtjxTMdgQxG1aegKM1tARHkukIqw9j5JKnS514BBvgb2sflRGAW9TYXIdryNKmXv1ONvSi0jRmXy0iD9ZvXXY2uhGowhdG8h7Wm+U0ZOOOWK/rpaa6DxnpiL2Dbd8ky/hABYv3oVONHtvG3F82dupWIkXebxSKHoeoIutD9uOS0bWK48/vaURbCB5bQZGx18B3DIGWK45q/PpxXzrLUC8/FEboOjAhaUQWQpZ+gt18UQv4gsdFJXMcqNO/6hla/7Pe37/JlcZHeEBdpp9ytSTN3IDIQ27OZaCCowB+o/ixtut2CJLZcAlZA0uZq37cMjMLOxxSouQWikpQOULm2V3LEt+BCUhXnwDhTpKwo9Yp5eXdna+K4fwkXS4TjiNAM9HhSmPBmUoTbyHGZtWVeSURgf65fqm3baa+Wf7ElfZNDxwy6wRCwA7EYUa+dbIGAhmTyFNMhCqKp8KHioX42YwYJX2hyvtEMFx0AozecPT1GGliBOmgZjmrqnzCYgQhIyu8soI2+IimFydL2sDjeXwoJjs8ZRWt4cdq18WZnWHFNVbRphjJ7MgrU4RDYszB5IaaED9BQR2OXLorvE13Wcp1/DU6UqhKQbjVzDfgCq/H5q1sTtCZaXePnviclyesuuVkI9unvjICKq8Wy5uAAHOuN+CxbcyHsYQlytbnilsF1mIFen5XdXs906iaD+0xHHNAvkVPZyzQXOfs2dd9zUs3gZqiYnxtuOyZPlKS7dYCiigAJ3GwNeSoc/8cWdrm6Qag4jHUPyBEfuDTuCspcxhMeLf/c3AjARoblejHGzn2ZzkGm/LcjvuYPb383NnZ4ent4s+eETkrF9/q5QnIOAhha0EmlJKD4z5iPhOtmffmAGE8qRcbTNE5WQa2CUO8wRcgN+Raou1PQAPHpzyzl05wpcHfvLqUFqlitjNNk3eascyGxoIT+yzKgbPpgIH0t696S9TfjrAoyxDgUlSS/EF7V1KYip+L5vwyHiTA/twHBYXGKRnzLsS5/AgOmToaNgc+JyOybG0sz6EILoThmSaBE44LxwrRuyb8AxqshN/99hkqGS43B2yVwbUEULC2+76xkMaxx7jGClLjOQD3Y3dohrKa8ZC24GuwjobbjiWUNCoqoWCTMNU04ZaiibS5urihKMzppVEtlxgAfKEsJvYCPbkHcFWr6eDq8UxfopGLhiOXXnJHFVnXceg2WVKiCbVsuDwqNKKAh9MXNzO1LovN689+LX0IkOE+AA", text: "Mi primer proyecto sería un bolso con retazos de telas." },
+    { id: "ejemplo-jose", name: "José Ramírez", avatar: "data:image/webp;base64,UklGRtgEAABXRUJQVlA4IMwEAAAQGgCdASpYAFgAPnEuk0YkoqGjNVdbUJAOCUAYC4tZXCwheoctwXdw0DF67jZDXXASO9iAPF3Z9G95Yzm4tguEH+rDHoN1rxVl66XSIVfHY6zI9uyOKPzbB7BDykp4Q541FBnJaiK9YWVsmWks4ct3kogQotVEoaZHZbo3ij0YE9VppQdi5wQyXJue2/gdf2ze6CxZkNoLubg/P2f2YRF/MSdGFA7a161fkydzxPXDRxXZPJZnnIymRGEeqDOq7g4HpvINVJ0mtsTrbauhsw5SvlBhfBSRMljgAP7rJLrTdYm2kreLTAI/N90s59giwwA/ohsghm6dBiUBAEtIJPFTLNwQ6nDZJGV04rP3FNHYeWHOhZWo/20Jj73OmLsJ8ZOjALaEaW8m6e2tOpfhP9JN3fOEWVdWhnnq97YM0ke4T+82QxKk9dX+mxNyIIQvQUD5CDNcMepYCG1gaPeiAIC1mdPH2y77ce+jG4D5KjNNuklOlccvAzz/rkxFIOuu7FxPT+vtt7iwxdyibcMGuXrOhfWr4GW3Mxs8ip6Lg1L5xGGABsLxMLIjO5Slt/nfffn/xNwgzS7JA91uKKY/1eEpB86DWvxyvP/E57iM42SNPbu2/M1Yh63MvTf87t1W0GWhHbBQT3BDPclW/AIsqlObT9SlCjlupeWJOEyZCyzhu3GdpRBLwom6sp8hbJQnwRWkMBHFFbsTbJoo2XmjE0rtL8SIBtuyL2wsqhxLHOUe8VAQCnIgU33EsKdVXahBmV5ej80afym3WX+CVWqmrM0joueHl/GzeXtmyhI7LOKsb3KGZC+NivKG4TjAwExtEpV8Z5ve8S9G1714r2TLG+bQN0U0LwtfQUGK2xaYlfX4ThCyaamDAWp/QU1ADFFQ2UzsmnlkKCjdcExgCZ89Rzw2ezUponA1D0LumsPE28Yx786olhPW9PmZSelUHOgx5ZC8q/VvDiA+cGx9qH36SVbpZ7d8lLHOnSDECJTcGUJsA6qczHuF55I7HfecRRCM4xjZurtSstBc6WDoz4Gafil6JP60MIIN1yUbX6Wjb18g88ALsDjIxr7J/6+406IoX6wIG+OBmvbI1IBqs0sGzFjgLJPxuO5X3szNwsZenUHkDfnWyD1Vq6gts3ZfIF9A8Q9/TMaZKH5aX6tzWO4D9YI/bs77CSqRQA9RdaPktokSLhsQquvNbrNJkMeSiY/yNqEQulU6G3HqTN+9Q1OISbTrFWty6+DtTuzfKr1jSk5cMl30FhrAdDrFaKcaAuxlsunEXLYtDPyLIjXPJBAI5qfFy5PT/aWW+MLHRi/q2biJrz/dI9o6IWVMFYniLhf63WBTjXEtVxwUlANiEUAxnLRMxrqcLkUXQwrwKo6S5JHOUuSkezTaIChfWxiUuQ8Dgh9m6Gs7lGHfKHSp3lVn5N2YCC0riU6N0j1toZzkMfsbs4NVlvnMOlPjLAWiaOTid4HfVwk7suiq9zHkeTeHOtODZGE+Dv8B8XOp06hPbJiA6zV0zCSPWu7RJVhJ5Wx//GFQZgztgBZC431lib4RoAXTCsZMlxcLJQmBsHtNJyHC3+I5oGEnsiWDmh6dirk3pKyD2KJbzSQQqaMlhdWCSvr51nOStAgOmucAYAAA", text: "Quiero aprender a hacer arreglos de ropa. ¡Mucho éxito a todos!" },
+    { id: "ejemplo-elena", name: "Elena Vargas", avatar: "data:image/webp;base64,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", text: "Me gustó la dinámica de las cajitas. Gracias por organizar el sorteo." },
+    { id: "ejemplo-daniela", name: "Daniela Cruz", avatar: "data:image/webp;base64,UklGRk4FAABXRUJQVlA4IEIFAAAQGgCdASpYAFgAPnk0lkgkoqIhKBHNmJAPCWUAyyRpE5iZYObel75/OgIuPYPzmF6lJpgyKVEdLbn/zBFahb/8LWl07YKixP4drv9pkPwUrUNnOszzCEUUno3D++u4r9a7S58QJCY+netopFu1XsZf9jsLhzSq0h2Fu68fDGGQuzmHzTiPC47W7wfnd/m7rsANyHY/OKPfhHJyaVlyvsdb2Gqel/UVCG3S64iRT1nGMOVk48xkHpMyrto72Tjhlm9vtEBGiqQtwHnTyjUSEYcWCZampP8WyPdAAP74tXe58M0gaSiY38r6OQB/xHYf1WW77zT1nbkVW1hTrp2WLtN29GaDOYQ/nYmx9tMSfX1+WMGkXeDer2mtsQ2iAKgtpFsZDr8K9kjEboPB0arSriX1JbSsKZrLdFKejrbWJSG7iuq4NyduZcpPkVDxkXc8is4bXtdvvztPS4NkaBbnYGhOu0xlq3ivkiEaX7vQKaz+u+vlqnsrO704oyY9wv+LLdVsxFuWO5Ha9EdIcfgr6N4ExHcuhn05J3/2s9yXs2uByn9roSnPcMDgrXgxD4jHzux/jM+Ejbwz6AIbZn4dbWl75FZjuon8UXa/kXCDfTXtLYU1Q5dx3Onw893mSvNJq9WiRcexOfGVOPLCCQtEPr6GPXzgXlu1kjdsysWKaKY9/QpCWfIrg+Nf/Tz+RU5z/pFmj6CqMo7vBxPD+sNvdy28rGs+7OHwDj4nwcZYEupPTJTt02v0ySwzwC2uX0rApQsrHmgOJzWtM+VHDkB4/rJJkU9CV4txhSQefZnZ9twT1KoOgxYGC+Vvl/OInYkRX/UH1VUYwbu7frXZZkr+xf5og3cvrAKJCgr8UU76H4475UsUff0FD2+4s7akWg6ZTTb8LMZmpahUWgjA+MIRpuKwT1UowwBa298gxvD3dMgrplh6u1WbgCym1SjqDYmfZ4i9AnDbrkDZ/Q05YttdylMl40zpk+WNr3rdkE319O3wb41KcFP4cfjd2pVX335Ov9BI+Pzv52wX+QJ/6buFeRkSSnZYYippFQgMCXFvUhZ69lL3+TFBBeHud7g1NwzkkaGQvpeh3+82lXZBQL9VFAMROCeu2Tp80KZHHObH0DAI5143HMi4dnglPBhncYAX3kyYg4MhPVlYxXnEgqOW55in9/kyfaqvf21j3BJMP6/is5iQzanOX/+mTe+Xn19nIWd/E9SS6097pqpLseV7UdLqUULRFSBSTkqI2nlGrtgMX/dQ8Y3lPxgVukFHjbmXofi878+BVRFpfEyAncGehmEWDOftHvUhDYOrj+cARUTCWlm+v5YFLxoMwkV51o2VxJHpzvLjgWWvU/nDtm8wEl7qe9Fz1DNT1gKzwCn6Pw/5E6eub7lrRLMdtGiUxDZA7BcYQzJIRRYTd6Mn2dvOymykq9Bb6J91TCXBmXDRfd25Gs/PIvsDQJ7lIsAW30UPg7JpaZzbJQ/oN2cyW8BAaVG8Y50InaQh9zLrFVBrXz8dn2N4XeFg5ykYpucVrT3Lka5xjBrIR4vH3HeNXWUauZJ03uTym8qEatcTfv+h5D+I2/tKITgXhpJuvlBjbH7YBZ6GpoyX23GFwz5971juTPZyAw4DGhIA2JH+jEJikhdV/fAONXciNQMYxkJ/8k8/c9ZxM1HA0GhlCwIWiGU4T8E25Dm5yImzxtaMK4E3yFPKNKDK2LyuUgHlLMBy5QofNOBkb9dDqE5oc60qWlo9HbVgfDOwtKzdG4TFIZEJKuwGxQ0iuadmMssk8dNFjZU1WgAAAA==", text: "Hace tiempo que tengo guardados unos moldes para coser cojines." },
   ];
   const info = {
     rules: {
@@ -216,14 +229,37 @@ dialog{width:min(calc(100% - 28px),440px);margin:auto;max-height:calc(100% - 28p
     item && typeof item.id === "string" && typeof item.text === "string").slice(-40) : [];
   const likes = new Set(Array.isArray(saved.likes) ? saved.likes : []);
   const finalUrl = httpsUrl(CONFIG.finalUrl);
-  if (finalUrl) {
-    $("claim").href = finalUrl;
-    $("claim").hidden = false;
-  }
+  if (finalUrl) $("claim").href = finalUrl;
   for (const img of all(".prize-image")) img.src = $("banner-image").getAttribute("src");
 
+  const inviteKey = "temporada-diciembre-2026-invitaciones";
+  let invites = { count: 0, pending: "" };
+  try {
+    const record = JSON.parse(sessionStorage.getItem(inviteKey));
+    if (record && Number.isInteger(record.count) && record.count >= 0 && record.count <= 10 &&
+        ["", "whatsapp", "messenger"].includes(record.pending)) invites = record;
+  } catch {}
+
+  function renderInvites() {
+    const done = invites.count === 10;
+    $("invites").hidden = done;
+    $("invite-progress").hidden = !(invites.pending || invites.count);
+    $("invite-label").textContent = invites.count + " de 10 envíos confirmados por ti";
+    $("invite-bar").value = invites.count;
+    $("confirm-share").hidden = !invites.pending || done;
+    $("share-fallback").hidden = invites.pending !== "messenger" || !navigator.share;
+    $("claim").hidden = !done || !finalUrl;
+    $("claim-pending").hidden = !done || !!finalUrl;
+    try { sessionStorage.setItem(inviteKey, JSON.stringify(invites)); } catch {}
+  }
+  $("confirm-share").addEventListener("click", () => {
+    if (!invites.pending || invites.count >= 10) return;
+    invites = { count: invites.count + 1, pending: "" };
+    renderInvites();
+  });
+  renderInvites();
   let current = "home";
-  let reached = 0;
+  let reached = invites.count || invites.pending ? 3 : 0;
   let questionIndex = 0;
   const responses = [];
   let attempts = 0;
@@ -404,12 +440,21 @@ dialog{width:min(calc(100% - 28px),440px);margin:auto;max-height:calc(100% - 28p
     const avatar = document.createElement("span");
     avatar.className = "avatar";
     avatar.setAttribute("aria-hidden", "true");
-    avatar.textContent = "T";
+    if (item.avatar) {
+      const photo = document.createElement("img");
+      photo.src = item.avatar;
+      photo.alt = "";
+      photo.width = 34;
+      photo.height = 34;
+      avatar.append(photo);
+    } else {
+      avatar.textContent = "T";
+    }
     const main = document.createElement("div");
     const bubble = document.createElement("div");
     bubble.className = "bubble";
     const name = document.createElement("strong");
-    name.textContent = "Tú · En este dispositivo";
+    name.textContent = item.name || "Tú · En este dispositivo";
     const body = document.createElement("p");
     body.textContent = item.text;
     bubble.append(name, body);
@@ -449,15 +494,13 @@ dialog{width:min(calc(100% - 28px),440px);margin:auto;max-height:calc(100% - 28p
       (location.protocol === "https:" ? location.origin + location.pathname : "");
   }
 
-  function showShareDialog(message, content = "", forMessenger = false) {
+  function showShareDialog(message, content = "") {
     $("share-help").textContent = message;
     $("share-url").value = content;
     $("share-url").hidden = !content;
     const label = document.querySelector('label[for="share-url"]');
     label.hidden = !content;
-    label.textContent = forMessenger ? "Mensaje" : "Contenido";
-    $("messenger-help").hidden = !forMessenger;
-    $("copy-status").textContent = "";
+    label.textContent = "Contenido";
     $("share-dialog").showModal();
     if (content) $("share-url").select();
   }
@@ -471,8 +514,19 @@ dialog{width:min(calc(100% - 28px),440px);margin:auto;max-height:calc(100% - 28p
       showShareDialog("El enlace del sorteo estará disponible cuando la página esté publicada.");
       return;
     }
-    if (channel === "whatsapp") {
-      window.open("https://wa.me/?text=" + encodeURIComponent(text + "\n" + url), "_blank", "noopener,noreferrer");
+    if (channel === "whatsapp" || channel === "messenger") {
+      if (current !== "finish" || invites.count >= 10) return;
+      invites.pending = channel;
+      renderInvites();
+      const message = encodeURIComponent(text + "\n" + url);
+      if (channel === "whatsapp") {
+        window.open("https://wa.me/?text=" + message, "_blank", "noopener,noreferrer");
+      } else {
+        const target = /Android/i.test(navigator.userAgent)
+          ? "intent:#Intent;action=android.intent.action.SEND;type=text/plain;package=com.facebook.orca;S.android.intent.extra.TEXT=" + message + ";end"
+          : "fb-messenger://share/?link=" + encodeURIComponent(url);
+        window.location.assign(target);
+      }
       return;
     }
     if (navigator.share) {
@@ -483,22 +537,14 @@ dialog{width:min(calc(100% - 28px),440px);margin:auto;max-height:calc(100% - 28p
         if (error.name === "AbortError") return;
       }
     }
-    if (channel === "messenger") {
-      showShareDialog("Copia el mensaje y pégalo en el chat de Messenger que elijas.", [text, url].join(" "), true);
-      return;
-    }
     showShareDialog("Copia y comparte el contenido donde prefieras.", [text, url].filter(Boolean).join("\n"));
   }
 
-  $("copy-link").addEventListener("click", async () => {
-    const field = $("share-url");
+  $("share-fallback").addEventListener("click", async () => {
     try {
-      await navigator.clipboard.writeText(field.value);
-      $("copy-status").textContent = "Mensaje copiado.";
-    } catch {
-      field.focus();
-      field.select();
-      $("copy-status").textContent = "El mensaje está seleccionado. Cópialo con tu dispositivo.";
+      await navigator.share({ title: shareTitle, url: publicLink() });
+    } catch (error) {
+      if (error.name !== "AbortError") $("invite-label").textContent = "Este navegador no pudo abrir el menú para compartir.";
     }
   });
 
@@ -573,8 +619,11 @@ dialog{width:min(calc(100% - 28px),440px);margin:auto;max-height:calc(100% - 28p
   $("gift-finished").addEventListener("click", () => navigate("finish"));
   giftButtons.forEach((button, index) => button.addEventListener("click", () => openGift(button, index)));
 
-  $("comments").replaceChildren(...localComments.map(commentRow));
-  $("comments").hidden = localComments.length === 0;
+  $("comments").replaceChildren(...exampleComments.map(commentRow));
+  const attribution = document.createElement("li");
+  attribution.className = "fine";
+  attribution.textContent = "Los cinco perfiles anteriores son ilustrativos.";
+  $("comments").append(attribution, ...localComments.map(commentRow));
   $("comment-form").addEventListener("submit", (event) => {
     event.preventDefault();
     const field = $("comment-text");
