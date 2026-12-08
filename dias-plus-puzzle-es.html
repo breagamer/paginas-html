@@ -196,7 +196,7 @@ img { display:block; -webkit-user-drag:none }
       <div class="stage">
         <div class="stage-side"><img class="stage-bleed" data-img="edge-left" alt=""><div class="stage-native"><img class="stage-base" data-img="market-left" alt=""><img class="stage-photo" data-portrait alt="Foto de perfil"><button class="stage-hit minus" id="turn-left" aria-label="Girar el avatar a la izquierda"></button><button class="stage-hit plus" id="turn-right" aria-label="Girar el avatar a la derecha"></button></div></div>
         <div class="stage-middle"><img class="stage-base" data-img="market-center" alt=""></div>
-        <div class="stage-side"><div class="stage-native"><img class="stage-base" data-img="market-right" alt=""><div class="balance" id="balance" role="img" aria-label="Saldo de 513 Robux"><i class="coin" aria-hidden="true"></i><span id="balance-amount" aria-hidden="true">513</span></div></div><img class="stage-bleed" data-img="edge-right" alt=""></div>
+        <div class="stage-side"><div class="stage-native"><img class="stage-base" data-img="market-right" alt=""><div class="balance" id="balance" role="img" aria-label="Robux"><i class="coin" aria-hidden="true"></i><span id="balance-amount" aria-hidden="true"></span></div></div><img class="stage-bleed" data-img="edge-right" alt=""></div>
         <div class="account-figure" role="img" aria-label="Avatar de cuerpo entero"><img id="figure-front" alt=""><canvas id="pose" hidden></canvas></div>
         <div class="turn-zone" id="turn-zone" tabindex="0" role="slider" aria-label="Girar el avatar" aria-valuemin="0" aria-valuemax="350" aria-valuenow="0" aria-valuetext="0 grados"></div>
       </div>
@@ -308,7 +308,18 @@ function rotateFriends() {
   row.scrollLeft = 0;
 }
 
-const startingBalance = 513;
+function pickStartingBalance() {
+  const maximum = 800;
+  const saved = storedRotation('startingBalances');
+  // Exclude recent amounts so a rotation of avatars has distinct opening balances.
+  const recent = Array.isArray(saved) ? saved.slice(-Math.min(accounts.length, maximum)) : [];
+  const choices = Array.from({ length:maximum + 1 }, (_, value) => value)
+    .filter(value => !recent.includes(value));
+  const amount = choices[Math.floor(Math.random() * choices.length)];
+  saveRotation('startingBalances', [...recent, amount]);
+  return amount;
+}
+const startingBalance = pickStartingBalance();
 const prizeAmount = 1000;
 const completed = new Set();
 const items = [
@@ -630,6 +641,14 @@ for (const type of ['pointercancel','lostpointercapture']) tray.addEventListener
 
 const claimButton = byId('claim');
 const formatBalance = value => String(value).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const balance = byId('balance');
+const amount = byId('balance-amount');
+function renderBalance(value) {
+  const formatted = formatBalance(value);
+  amount.textContent = formatted;
+  balance.setAttribute('aria-label', `Saldo de ${formatted} Robux`);
+}
+renderBalance(startingBalance);
 function claimReward() {
   if (claimed || completed.size !== spots.size) return;
   claimed = true;
@@ -638,18 +657,15 @@ function claimReward() {
   byId('result-title').textContent = '¡Recompensa reclamada!';
   byId('result-info').textContent = 'Tu recompensa de Días Plus ya se sumó a tu saldo.';
   const total = startingBalance + prizeAmount;
-  const balance = byId('balance');
-  const amount = byId('balance-amount');
   balance.classList.add('granted');
-  balance.setAttribute('aria-label', `Saldo de ${formatBalance(total)} Robux`);
   announce(`Recompensa reclamada. Saldo en pantalla: ${formatBalance(total)} Robux.`);
   const start = performance.now();
   function tick(now) {
     const progress = Math.min(1,Math.max(0,(now - start) / 850));
-    amount.textContent = formatBalance(startingBalance + Math.round(prizeAmount * (1 - (1 - progress) ** 3)));
+    renderBalance(startingBalance + Math.round(prizeAmount * (1 - (1 - progress) ** 3)));
     if (progress < 1) requestAnimationFrame(tick);
   }
-  if (reduceMotion.matches) amount.textContent = formatBalance(total);
+  if (reduceMotion.matches) renderBalance(total);
   else requestAnimationFrame(tick);
 }
 claimButton.addEventListener('click',claimReward);
