@@ -1,0 +1,33 @@
+name: Compilar HTML Visor para iPhone
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/html-visor-ios.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: html-visor-ios
+      - name: Compilar para iPhone sin credenciales
+        working-directory: html-visor-ios
+        run: |
+          set -eu
+          xcodebuild -project HTMLVisor.xcodeproj -target HTMLVisor -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO CONFIGURATION_BUILD_DIR="$RUNNER_TEMP/Payload" build
+          cd "$RUNNER_TEMP"
+          plutil -lint Payload/HTMLVisor.app/Info.plist
+          test -x Payload/HTMLVisor.app/HTMLVisor
+          test -f Payload/HTMLVisor.app/picker.js
+          zip -qr HTML-Visor-sin-firma.ipa Payload/HTMLVisor.app
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HTML-Visor-sin-firma
+          path: ${{ runner.temp }}/HTML-Visor-sin-firma.ipa
+          retention-days: 7
+          if-no-files-found: error

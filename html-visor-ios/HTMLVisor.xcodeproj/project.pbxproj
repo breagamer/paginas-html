@@ -1,0 +1,202 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+		000000000000000000000001 = {
+			isa = "PBXProject";
+			attributes = {
+				LastSwiftUpdateCheck = "1600";
+				TargetAttributes = {
+					000000000000000000000004 = {
+						CreatedOnToolsVersion = "16.0";
+						ProvisioningStyle = "Automatic";
+					};
+				};
+			};
+			buildConfigurationList = "000000000000000000000005";
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "es";
+			knownRegions = ("es", "en", "Base");
+			mainGroup = "000000000000000000000002";
+			productRefGroup = "000000000000000000000003";
+			projectDirPath = "";
+			projectRoot = "";
+			targets = ("000000000000000000000004");
+		};
+		000000000000000000000002 = {
+			isa = "PBXGroup";
+			children = ("00000000000000000000000A", "00000000000000000000000B", "00000000000000000000000C", "00000000000000000000000D", "00000000000000000000000E", "000000000000000000000003");
+			sourceTree = "<group>";
+		};
+		000000000000000000000003 = {
+			isa = "PBXGroup";
+			children = ("00000000000000000000000F");
+			name = "Products";
+			sourceTree = "<group>";
+		};
+		000000000000000000000004 = {
+			isa = "PBXNativeTarget";
+			buildConfigurationList = "000000000000000000000006";
+			buildPhases = ("000000000000000000000007", "000000000000000000000008", "000000000000000000000009");
+			buildRules = ();
+			dependencies = ();
+			name = "HTMLVisor";
+			productName = "HTMLVisor";
+			productReference = "00000000000000000000000F";
+			productType = "com.apple.product-type.application";
+		};
+		000000000000000000000005 = {
+			isa = "XCConfigurationList";
+			buildConfigurations = ("000000000000000000000032", "000000000000000000000033");
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = "Release";
+		};
+		000000000000000000000006 = {
+			isa = "XCConfigurationList";
+			buildConfigurations = ("00000000000000000000003C", "00000000000000000000003D");
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = "Release";
+		};
+		000000000000000000000007 = {
+			isa = "PBXSourcesBuildPhase";
+			buildActionMask = 2147483647;
+			files = ("000000000000000000000014");
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000008 = {
+			isa = "PBXFrameworksBuildPhase";
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000009 = {
+			isa = "PBXResourcesBuildPhase";
+			buildActionMask = 2147483647;
+			files = ("000000000000000000000015", "000000000000000000000016", "000000000000000000000017");
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		00000000000000000000000A = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "HTMLVisor.swift";
+			sourceTree = "<group>";
+		};
+		000000000000000000000014 = {
+			isa = "PBXBuildFile";
+			fileRef = "00000000000000000000000A";
+		};
+		00000000000000000000000B = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "folder.assetcatalog";
+			path = "Assets.xcassets";
+			sourceTree = "<group>";
+		};
+		000000000000000000000015 = {
+			isa = "PBXBuildFile";
+			fileRef = "00000000000000000000000B";
+		};
+		00000000000000000000000C = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "image.png";
+			path = "icon-180.png";
+			sourceTree = "<group>";
+		};
+		000000000000000000000016 = {
+			isa = "PBXBuildFile";
+			fileRef = "00000000000000000000000C";
+		};
+		00000000000000000000000D = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.javascript";
+			path = "picker.js";
+			sourceTree = "<group>";
+		};
+		000000000000000000000017 = {
+			isa = "PBXBuildFile";
+			fileRef = "00000000000000000000000D";
+		};
+		00000000000000000000000E = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "text.plist.xml";
+			path = "Info.plist";
+			sourceTree = "<group>";
+		};
+		00000000000000000000000F = {
+			isa = "PBXFileReference";
+			explicitFileType = "wrapper.application";
+			includeInIndex = 0;
+			path = "HTMLVisor.app";
+			sourceTree = "BUILT_PRODUCTS_DIR";
+		};
+		000000000000000000000032 = {
+			isa = "XCBuildConfiguration";
+			name = "Debug";
+			buildSettings = {
+				SDKROOT = "iphoneos";
+				IPHONEOS_DEPLOYMENT_TARGET = "16.0";
+				SWIFT_VERSION = "5.0";
+				CLANG_ENABLE_MODULES = "YES";
+				CLANG_ENABLE_OBJC_ARC = "YES";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				DEBUG_INFORMATION_FORMAT = "dwarf";
+				ONLY_ACTIVE_ARCH = "YES";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG";
+			};
+		};
+		00000000000000000000003C = {
+			isa = "XCBuildConfiguration";
+			name = "Debug";
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon";
+				CODE_SIGN_STYLE = "Automatic";
+				CURRENT_PROJECT_VERSION = "1";
+				GENERATE_INFOPLIST_FILE = "NO";
+				INFOPLIST_FILE = "Info.plist";
+				MARKETING_VERSION = "1.2.0";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.breagamer.htmlvisor";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = "NO";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+			};
+		};
+		000000000000000000000033 = {
+			isa = "XCBuildConfiguration";
+			name = "Release";
+			buildSettings = {
+				SDKROOT = "iphoneos";
+				IPHONEOS_DEPLOYMENT_TARGET = "16.0";
+				SWIFT_VERSION = "5.0";
+				CLANG_ENABLE_MODULES = "YES";
+				CLANG_ENABLE_OBJC_ARC = "YES";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ONLY_ACTIVE_ARCH = "NO";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
+			};
+		};
+		00000000000000000000003D = {
+			isa = "XCBuildConfiguration";
+			name = "Release";
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon";
+				CODE_SIGN_STYLE = "Automatic";
+				CURRENT_PROJECT_VERSION = "1";
+				GENERATE_INFOPLIST_FILE = "NO";
+				INFOPLIST_FILE = "Info.plist";
+				MARKETING_VERSION = "1.2.0";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.breagamer.htmlvisor";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = "NO";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+			};
+		};
+	};
+	rootObject = "000000000000000000000001";
+}
