@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111526">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="HTML Visor">
+<meta name="referrer" content="no-referrer">
+<title>HTML Visor</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{color-scheme:dark;background:#111526;color:#f1f4ff;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{margin:0}
+main{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:calc(32px + env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}
+form{width:min(100%,472px)}
+img{display:block;border-radius:13px}
+h1{font-size:34px;letter-spacing:-1px;margin:14px 0 6px}
+p{color:#b7c1da;margin:0;line-height:1.45;font-size:15px}
+label{display:block;font-size:15px;font-weight:600;margin:28px 0 8px}
+input,button{color:inherit;display:block;width:100%;background:#1e2439;padding:14px 15px;min-height:52px;border:0;border-radius:12px;font:inherit}
+input::placeholder{color:#b7c1da}
+:focus-visible{outline:2px solid #9be8d1;outline-offset:2px}
+button{margin-top:14px;cursor:pointer;font-weight:600;touch-action:manipulation}
+button[type=submit]{background:#9be8d1;color:#111526}
+button:active{opacity:.8}
+#hint,#outside{font-size:13px;margin-top:20px}
+#outside{display:inline-block;color:#9be8d1}
+#error:not(:empty){color:#ffb9b8;margin-top:14px}
+#stage,iframe{position:fixed;inset:0;height:100%;width:100%;border:none;background:#111526}
+#edge{position:absolute;inset:0 auto 0 0;width:18px;touch-action:none;user-select:none;-webkit-user-select:none}
+#close{position:absolute;top:env(safe-area-inset-top);left:-200vw;width:auto}
+#close:focus-visible{left:12px}
+</style>
+<script src="picker.js" defer></script>
+<script src="visor.js" defer></script>
+</head>
+<body>
+<main>
+<form novalidate>
+<img src="icon-180.png" width="52" height="52" alt="">
+<h1>HTML Visor</h1>
+<p>Abre un enlace o un archivo a pantalla completa.</p>
+<label for="url">Enlace</label>
+<input id="url" placeholder="https://ejemplo.com" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" enterkeyhint="go">
+<button type="submit">Abrir enlace</button>
+<button type="button" id="pick">Elegir archivo HTML</button>
+<input id="file" type="file" accept=".html,.htm,text/html" hidden>
+<p id="error" role="alert"></p>
+<p id="hint">Para volver, desliza hacia la derecha desde el borde izquierdo.</p>
+<a hidden id="outside" target="_blank" rel="noopener noreferrer">¿No se ve la página? Abrir en el navegador</a>
+</form>
+</main>
+<div id="stage" hidden>
+<div id="edge"></div>
+<button id="close">Volver al inicio</button>
+</div>
+</body>
+</html>
