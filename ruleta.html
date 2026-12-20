@@ -212,6 +212,8 @@ h1 span,.gold{color:#ffe782;text-shadow:0 .05em #f4a31d,0 .095em #c8570e,0 .13em
 @media(max-width:335px){.result .spin{font-size:16px}}
 #go{font-size:min(calc(var(--h)*.384),6.4vw)}
 .result .spin{font-size:min(calc(.305 * var(--h)),4.5vw)}
+
+#counter:empty{visibility:hidden;height:1.15em}
 </style>
 </head>
 <body>
@@ -4370,7 +4372,7 @@ function syncRound(){
   const r=readRound(),left=names.length-r.drawn.length;
   resetBtn.hidden=r.drawn.length===0||!left;
   resetBtn.disabled=!!r.pending;go.disabled=false;
-  el('counter').textContent=!left?'Ronda completada':left===1?'Queda 1 participante':'Quedan '+left+' participantes';
+  el('counter').textContent=left?'':'Ronda completada';
   go.lastElementChild.textContent=left?'GIRAR':'NUEVA RONDA';
   if(r.pending){
    if(resetBox.open)resetBox.close();
