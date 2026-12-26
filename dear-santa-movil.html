@@ -304,6 +304,26 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  #play #collect{margin-top:.28em}
  .movil #gift{width:46vw;left:27.5%}
 }
+#play #gameMenu{position:absolute;top:max(env(safe-area-inset-top),12px);left:max(env(safe-area-inset-left),12px);display:flex;align-items:center;gap:7px;z-index:3}
+#gameMenu svg{height:39px;width:39px;border-radius:50%;background:#090b10c9;padding:9px}
+#pause{width:min(88vw,510px);border:none;border-radius:14px;background:#24252b;color:#fff;padding:22px;font:600 17px Arial;box-shadow:0 14px 60px #0005}
+#pause::backdrop{background:#0e101990;backdrop-filter:blur(5px)}
+#pause h2{font-size:18px;margin:0;border-bottom:2px solid white;padding:3px 0 13px;text-align:center}
+#pause h3{text-align:center;margin:.8em auto 1.7em;line-height:1.45}
+.who{display:flex;gap:14px;align-items:center;padding:19px 0}
+#play .who img{border-radius:50%;width:53px;aspect-ratio:1}
+.options{display:flex;gap:10px}
+#play .options button{flex:1;border-radius:9px;padding:13px 4px;background:#42434d}
+#play .options button:last-child{background:#335fff}
+#play #exitYes{background:#df2846}
+#village[data-mode=throw] #hint{top:6%}
+#village[data-mode=reward] #gameMenu{display:none}
+#village[data-mode=reward] #reward{background:linear-gradient(#04142dca,transparent 36% 53%,#061125bf)}
+#village[data-mode=letter] #gameMenu,#village[data-mode=write] #gameMenu{z-index:3}
+@media(orientation:landscape){
+ #village[data-mode=throw] #hint{top:4%}
+ #stick{bottom:8%}
+}
 </style>
 </head>
 <body>
@@ -343,6 +363,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <section id="village" hidden lang="en" aria-label="Dear Santa">
  <canvas id="north" aria-label="Santa’s Workshop"></canvas>
  <div id="loading"><div><i></i>Dear Santa<small>Roblox <svg viewBox="0 0 24 24" width="18" height="18"><rect x="2" y="2" width="20" height="20" rx="5" fill="#2581ff" transform="rotate(10 12 12)"/><path d="m7 12 3 3 7-7" stroke="white" stroke-width="3" fill="none"/></svg></small></div></div>
+  <button id="gameMenu" aria-label="Menú de salida" hidden>
+  <svg viewBox="0 0 32 32"><path fill-rule="evenodd" fill="white" d="M7 1L31 7 25 31 1 25ZM13.6 12L12 18.4 18.4 20 20 13.6Z"/></svg>
+  <svg viewBox="0 0 32 32"><path stroke="white" stroke-width="3" stroke-linecap="round" d="M5 8H27M5 16H27M5 24H27"/></svg>
+ </button>
+ <dialog id="pause" lang="es" aria-label="Menú del juego">
+  <div id="paused">
+   <h2>Personas</h2><div class="who"><img data-portrait alt="">Yo</div>
+   <div class="options"><button id="exitAsk">Salir</button><button id="resume">Reanudar</button></div>
+  </div>
+  <div id="confirmExit" hidden>
+   <h3>¿Confirmas que deseas salir del juego?</h3>
+   <div class="options"><button id="cancelExit">Cancelar</button><button id="exitYes">Salir</button></div>
+  </div>
+ </dialog>
  <div id="hint" role="status" hidden></div>
  <div id="sheet" hidden>
   <article><div class="stamp">❄<small>NORTH POLE</small></div><h2>Letter to Santa</h2>
@@ -4775,7 +4809,7 @@ function setBalance(n){
 // Coordinates in metres. Santa looks towards +Z, the player's approach runs down -Z.
 function makeVillage(canvas,accountId){
  const T=window.SantaKit, pi=Math.PI, sin=Math.sin,cos=Math.cos,clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
- const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
+ const renderer=new T.WebGLRenderer({canvas,antialias:devicePixelRatio<2,alpha:true,powerPreference:'high-performance'});
  const world=new T.Scene(),cam=new T.PerspectiveCamera(52,1,.055,88);
  canvas.style.background='linear-gradient(#1070d2,#83d9ff 33%,#f7fcff 55%)';
  world.fog=new T.Fog(0xc8e5ff,14,49);
@@ -4787,7 +4821,7 @@ function makeVillage(canvas,accountId){
   const w=canvas.clientWidth,h=canvas.clientHeight;
   if(!w||!h)return;
   cam.aspect=w/h;cam.fov=cam.aspect>1?47:53;cam.updateProjectionMatrix();
-  renderer.setPixelRatio(Math.min(devicePixelRatio,2.8,Math.sqrt(2200000/(w*h))));
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2.65,Math.sqrt(2090000/(w*h))));
   renderer.setSize(w,h,false);
  }
  resize();
@@ -4795,9 +4829,10 @@ function makeVillage(canvas,accountId){
  const group=(parent,x=0,y=0,z=0)=>{const g=new T.Group();g.position.set(x,y,z);parent.add(g);return g};
  const village=group(world);
  const red=0xe2142d,snow=0xe3f3ff,white=0xfffdf7,wood=0x82422a,walnut=0x532521,gold=0xffb629,coal=0x1b1b2b;
- const shapes={b:new T.BoxGeometry(),r:new T.RoundedBoxGeometry(1,1,1,1,.105),s:new T.SphereGeometry(.5,14,10),p:new T.SphereGeometry(.5,7,5),c:new T.CylinderGeometry(.5,.5,1,14),t:new T.ConeGeometry(.5,1,11),o:new T.TorusGeometry(.41,.09,7,24)};
+ const shapes={b:new T.BoxGeometry(),r:new T.RoundedBoxGeometry(1,1,1,1,.105),s:new T.SphereGeometry(.5,14,10),p:new T.SphereGeometry(.5,6,4),c:new T.CylinderGeometry(.5,.5,1,14),t:new T.ConeGeometry(.5,1,11),o:new T.TorusGeometry(.41,.09,5,16)};
  const materials=new Map();
  function part(p,k,c,x,y,z,w,h,d,a=0,b=0,f=0,lit=false){
+  if(k==='s'&&w<.25&&lit)k='p';
   let material=materials.get(c+'-'+lit);
   if(!material){
    material=lit?new T.MeshBasicMaterial({color:c}):new T.MeshLambertMaterial({color:c,flatShading:k==='p'});
@@ -4841,7 +4876,8 @@ function makeVillage(canvas,accountId){
   const inv=p.matrixWorld.clone().invert(),buckets=new Map();
   p.traverse(m=>{
    if(!m.isMesh||m.material.map)return;
-   const key=m.geometry.id+'-'+m.material.type;
+   const zone=Math.floor((m.matrixWorld.elements[14]+3)/7);
+   const key=zone+':'+m.geometry.id+'-'+m.material.type;
    if(!buckets.has(key))buckets.set(key,[]);
    buckets.get(key).push(m);
   });
@@ -4861,7 +4897,7 @@ function makeVillage(canvas,accountId){
   for(let i=0;i<=n;i++){
    let q=i/n,pt=[x+w*q,y-dip*sin(pi*q),z];
    if(prev)beam(p,0x233836,prev,pt,.028);
-   ball(p,bulbs[i%5],pt[0],pt[1]-.09,z,.115,.17,.115,0,0,0,true);prev=pt;
+   part(p,"p",bulbs[i%5],pt[0],pt[1]-.09,z,.115,.17,.115,0,0,0,true);prev=pt;
   }
  }
  function fir(x,z,h,trim=false){
@@ -4870,10 +4906,17 @@ function makeVillage(canvas,accountId){
   for(let i=0;i<4;i++){
    const d=.61-i*.1,y=.31+i*.163;
    cone(p,i%2?0x056457:0x0c544b,0,y,0,d,.4,d);
-   cone(p,snow,0,y+.043,0,d*.91,.356,d*.91);
-   if(trim)for(let j=0;j<14;j++){
-    let a=j*pi/7+i*1.5,r=d*.47;
-    ball(p,bulbs[j%5],r*sin(a),y-.16+.014*sin(j*2),r*cos(a),.032,.036,.032,0,0,0,j%2===1)
+   cone(p,snow,0,y+.052,0,d*.817,.354,d*.817);
+   if(trim){
+    // Uneven snow caps hang from the fir boughs.
+    for(let j=0;j<13;j++){
+     let a=2*pi*j/13+.24*i,r=.349*d;
+     part(p,'p',snow,r*sin(a),y-.109-.008*cos(3*a),r*cos(a),d*.248,.086,d*.185,0,a);
+    }
+   }
+   if(trim)for(let j=0;j<11;j++){
+    let a=j*pi/5.5+i*1.5,r=d*.47;
+    part(p,"p",bulbs[j%5],r*sin(a),y-.16+.014*sin(j*2),r*cos(a),.032,.036,.032,0,0,0,j%2===1)
    }
   }
   if(trim){star(p,0,1.045,0,.156);glow(p,0,1.04,.07,.34)}
@@ -4891,7 +4934,7 @@ function makeVillage(canvas,accountId){
   if(rand()<.29)ball(village,snow,x+.18,.03,z+.22,.86,.05,.42);
  }
  function cottage(x,z,i){
-  let p=group(village,x,0,z);p.rotation.y=-Math.sign(x)*1.04;
+  let p=group(village,x,0,z);p.rotation.y=-Math.sign(x)*(z<0?.64:1.04);
   let facade=[0x963934,0x0b6370,0xb7602f,0x724159][i%4];
   box(p,facade,0,2,0,5.8,4,4.7);
   for(let k=0;k<11;k++)box(p,walnut,0,.32*k,2.35,5.8,.028,.045);
@@ -4935,15 +4978,15 @@ function makeVillage(canvas,accountId){
  }
  for(let side of [-1,1]){
   for(let i=0;i<4;i++){
-   cottage(side*9.1,i*7.5-5,i+(side===1?1:0));fir(side*6.8,i*7.5-2,4+rand()*3,true)
+   cottage(side*(i===0?6.07:7.52),i*7.5-6.2,i+(side===1?1:0));fir(side*6.6,i*7.5-2.9,4+rand()*3,true)
   }
   for(let i=0;i<19;i++)ball(village,snow,side*(3.95+rand()),.04,i,4,.36+rand()*.65,2.6);
   for(let i=0;i<5;i++)cane(side*2.47,4+i*3.33,side);
-  for(let i=0;i<3;i++)lamp(side*3.24,5.62+i*6.7);
-  for(let i=0;i<4;i++)fir(side*(4+i*2),-5-i,5+rand()*4,i===0);
+  for(let i=0;i<3;i++){lamp(side*3.24,5.62+i*6.7);cyl(village,coal,side*3.24,4.96,5.62+i*6.7,.072,1.05,.072)}
+  for(let i=0;i<4;i++)fir(side*(3.9+i*2),-8-i,4+rand()*3,i===0);
  }
- for(let z of [5.62,12.32,19.02])string(village,-3.24,4.05,z,6.48,.7,21);
- fir(-1.4,-4,8.9,true);fir(3.85,-2,6.8,true);
+ for(let z of [5.62,12.32,19.02])string(village,-3.24,5.41,z,6.48,.44,21);
+ fir(-1.6,-5,8.4,true);fir(4.06,-3,5.68,true);
  // Workshop, red carpet and throne
  for(let i=0;i<4;i++){
   const z=3.14-i*.39;
@@ -5027,9 +5070,9 @@ function makeVillage(canvas,accountId){
  }
  round(head,skin,0,0,0,1.166,.955,1);
  ball(head,white,0,-.37,.32,1.32,.75,.77);
- for(let i=-3;i<=3;i++)ball(head,white,i*.154,-.563+.029*i*i,.412,.417,.48,.44);
- ball(head,0x5d1d1d,0,-.318,.715,.289,.24,.05);
- ball(head,0xff6c68,0,-.37,.739,.185,.106,.017);
+ for(let i=-3;i<=3;i++)ball(head,white,i*.154,-.602+.029*i*i,.412,.417,.48,.44);
+ ball(head,0x5d1d1d,0,-.289,.715,.302,.172,.05);
+ ball(head,0xff6c68,0,-.332,.739,.161,.063,.017);
  for(const s of [-1,1]){
   ball(head,white,s*.547,0,.103,.286,.896,.76);
   ball(head,0xff8861,s*.393,-.086,.498,.249,.124,.051);
@@ -5068,6 +5111,9 @@ function makeVillage(canvas,accountId){
   m.position.z=y;coin.add(m);
  }
  mint(.718,.145,-.073,0xffa914,.033);
+ box(coin,0xb95a04,0,0,0,.345,.345,.037);
+ const backdrop=new T.Mesh(plane,new T.MeshBasicMaterial({color:0x051633,transparent:true,opacity:0,depthWrite:false}));
+ backdrop.scale.set(32,16,1);backdrop.position.set(0,2,1.54);world.add(backdrop);
  for(let s of [-1,1])mint(.586,.037,s===1?.091:-.128,0xffdf52,.021);
  coin.visible=false;
  const giftGlow=glow(world,0,0,0,3.6);giftGlow.visible=false;
@@ -5102,6 +5148,13 @@ function makeVillage(canvas,accountId){
  }
  for(let i=-3;i<=3;i++)round(body,hair,i*.101,1.764-(long?.188:0),.301,.166,(long?.885:.404)+.089*sin(i*8),.202,0,0,i*.046);
  round(body,red,0,1.448,0,.827,.152,.59);round(body,red,.252,1.221,.262,.191,.521,.11,.082,0,.216);
+ for(const side of [-1,1]){
+  // Fair Isle trim knit into the sleeves.
+  const sleeve=limbs[side===1?1:0].arm;
+  box(sleeve,red,0,-.322,0,.32,.057,.4);
+  box(sleeve,white,0,-.247,0,.32,.031,.4);
+  for(let k=-1;k<2;k++)box(sleeve,white,k*.083,-.14,.2,.049,.049,.008,0,0,pi/4);
+ }
  const hatRoot=group(body,0,1.753,0);hatRoot.rotation.y=pi;cap(hatRoot,.575);batch(body);
  const flakes=new T.BufferGeometry(),xyz=new Float32Array(1150*3);
  for(let i=0;i<xyz.length;i+=3){xyz[i]=rand()*25-12.5;xyz[i+1]=rand()*13;xyz[i+2]=rand()*29-7}
@@ -5139,16 +5192,17 @@ function makeVillage(canvas,accountId){
   const near=pos.z<=4.58&&Math.abs(pos.x)<1.32;
   const focus=scene?ease(elapsed*2.48):0,wide=ease((t-.94)*1.71),zoom=ease((t-2.34)*1.75),reward=ease((t-3.26)*1.65);
   const land=cam.aspect>1;
-  let cx=pos.x*.92,cy=pos.y+(land?2.92:2.77),cz=pos.z+(land?5.34:4.78),target=pos.y+1.59;
+  let cx=pos.x*.92,cy=pos.y+(land?3.26:3.71),cz=pos.z+(land?6.02:7.47),target=pos.y+(land?1.71:2.02);
   if(scene){
    const u=t>=0||mode!=='hello'?1:focus;
    cx=lerp(cx,.15+wide*1.48-zoom*1.63,u);
    cy=lerp(cy,2.36+.67*wide-.972*zoom,u);
-   cz=lerp(cz,(land?5.34:5.12)+wide*2.3-(land?1.53:2.37)*zoom,u);
-   target=lerp(target,2.23-.23*wide-.61*zoom+.266*reward,u);
+   cz=lerp(cz,(land?5.34:6.54)+wide*1.42-(land?.65:2.49)*zoom,u);
+   target=lerp(target,2.23-.23*wide-.61*zoom+.705*reward,u);
    cam.position.set(cx,cy,cz);cam.lookAt(lerp(pos.x*.61,0,u),target,lerp(pos.z,1.46*wide+.44*zoom,u));
-  }else{cam.position.set(cx,cy,cz);cam.lookAt(pos.x*.61,target,pos.z)}
-  player.visible=!scene||wide>.39&&zoom<.26;
+  }else{const drift=clamp((pos.z-6)/6)*.43;
+   cam.position.set(cx-drift*1.98,cy,cz);cam.lookAt(pos.x*.61+drift*.25,target,pos.z)}
+  player.visible=!scene;
   footShade.visible=player.visible;
   if(scene)player.rotation.y=0;
   envelope.visible=t>=0&&t<.88;
@@ -5158,18 +5212,18 @@ function makeVillage(canvas,accountId){
    const flight=clamp((t-1.46)/.75),bounce=clamp((t-2.21)/.32),open=ease((t-3.06)*2.54),rise=ease((t-3.09)*1.22);
    const z=1.04+flight*1.12;
    present.scale.setScalar((.01+.99*ease((t-.86)*3.65))*(.72+.28*flight));
-   present.position.set(.14*sin(flight*pi),2.03+.98*lifting+1.08*sin(pi*flight)-1.99*flight+.14*sin(pi*bounce),z);
+   present.position.set(.14*sin(flight*pi),2.03+.98*lifting+1.19*sin(pi*flight)-1.99*flight+.14*sin(pi*bounce),z);
    present.rotation.set(.29*sin(flight*pi),.23*sin(2*pi*flight),.06*sin(45*t)*ease((t-2.57)*3)*(1-open));
    giftShade.visible=true;giftShade.position.set(0,.514,z);giftShade.scale.x=1.1+flight;
    giftBox.lid.position.set(-open*2.1,.42+1.09*sin(pi*open),open*.32);giftBox.lid.rotation.z=open*2.82;
    giftBox.lid.visible=open<1;
-   coin.visible=rise>0;
-   coin.position.set(0,1.38+rise*(land?.48:.41)+.045*sin(4*time),z+.27);
-   coin.scale.setScalar(rise*(land?.82:1.08));coin.rotation.set(.012,(1-rise)*pi*3+.39*sin(2*time),0);
-   point.position.set(-.48,2.29,3.48);point.intensity=4*open;
-   giftGlow.visible=open>0;giftGlow.position.set(0,1.6,2.29);giftGlow.scale.setScalar(open*3.08);
+   coin.visible=rise>0;backdrop.material.opacity=rise*.59;
+   coin.position.set(0,1.38+rise*(land?.86:.82)+.045*sin(4*time),z+.27);
+   coin.scale.setScalar(rise*(land?.81:Math.min(.825,cam.aspect*1.76)));coin.rotation.set(.012,(1-rise)*pi*4+.45*sin(2*time),0);
+   point.position.set(-.54,2.49,3.58);point.intensity=2.2*open;
+   giftGlow.visible=open>0;giftGlow.position.set(0,1.94,2.22);giftGlow.scale.setScalar(open*3.08);
    glints.forEach((m,i)=>{
-    const q=((t-3.08)*.78+i*.357)%1,r=.56+q*.99;
+    const q=((t-3.08)*.78+i*.357)%1,r=.56+q*.92;
     m.visible=rise>.03;m.scale.setScalar(.118*sin(q*pi)*open);
     m.position.set(cos(6.7*i+q)*r,1.85+sin(6.7*i+q)*r,2.55+.22*cos(i));m.rotation.z=time*1.9+i;
    });
@@ -5183,9 +5237,35 @@ function makeVillage(canvas,accountId){
   resizeObserver.disconnect();
   const dispose=new Set([...Object.values(shapes),...materials.values()]);
   world.traverse(obj=>{if(obj.isInstancedMesh)dispose.add(obj);if(obj.geometry)dispose.add(obj.geometry);if(obj.material){dispose.add(obj.material);if(obj.material.map)dispose.add(obj.material.map)}});
-  dispose.forEach(m=>m.dispose());renderer.dispose();
+  dispose.forEach(m=>m.dispose());
+  // The next visit reuses this canvas. Restore the pixel store before Three initializes its textures.
+  const gl=renderer.getContext();
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
+  renderer.resetState();renderer.dispose();
  }};
 }
+const menu=$('#pause');
+function confirmExit(ask){
+ $('#paused').hidden=ask;
+ $('#confirmExit').hidden=!ask;
+ (ask?$('#cancelExit'):$('#resume')).focus();
+}
+function openMenu(){
+ if(!game||mode==='reward'||mode==='loading'||menu.open)return;
+ stopStick();cancelAnimationFrame(frame);
+ menu.showModal();confirmExit(false);
+}
+$('#gameMenu').onclick=openMenu;
+$('#exitAsk').onclick=()=>confirmExit(true);
+$('#cancelExit').onclick=()=>confirmExit(false);
+$('#resume').onclick=()=>menu.close();
+menu.onclose=()=>{
+ if(!game)return;
+ lastTime=performance.now();frame=requestAnimationFrame(animate);
+};
+$('#exitYes').onclick=()=>{leave();menu.close();showHome()};
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.open&&game){e.preventDefault();openMenu()}});
 const village=$('#village'),loading=$('#loading'),stick=$('#stick'),act=$('#act'),hint=$('#hint'),sheet=$('#sheet');
 let game=null,frame=0,lastTime=0,clock=0,elapsed=0,mode='off',near=false,credited=false,busy=false;
 let dx=0,dz=0,activePointer=null;
@@ -5208,7 +5288,7 @@ stick.onpointermove=drag;
 stick.onlostpointercapture=stick.onpointerup=stick.onpointercancel=e=>{if(e.pointerId===activePointer)stopStick()};
 window.addEventListener('blur',stopStick);
 window.addEventListener('keydown',e=>{
- if(!game)return;
+ if(!game||menu.open)return;
  const k=e.key.toLowerCase();
  if(k.startsWith('arrow')||['w','a','s','d'].includes(k)){keys.add(k);e.preventDefault()}
  if(!e.repeat&&[' ','enter'].includes(k)&&['letter','walk'].includes(mode)){e.preventDefault();act.click()}
@@ -5221,6 +5301,7 @@ function promptSanta(text){
 function setMode(next){
  mode=next;elapsed=0;village.dataset.mode=mode;
  stopStick();promptSanta('');
+ $('#gameMenu').hidden=['loading','off','reward'].includes(mode);
  stick.hidden=mode!=='walk';act.hidden=!['walk','letter'].includes(mode);
  act.disabled=mode==='walk'&&!near;
  act.classList.toggle('write',mode==='letter');
@@ -5244,8 +5325,8 @@ function animate(now){
  const held=(a,b)=>Number(keys.has(a)||keys.has(b));
  let x=dx+held('arrowright','d')-held('arrowleft','a'),z=dz+held('arrowdown','s')-held('arrowup','w');
  let norm=Math.max(Math.hypot(x,z),1);
- near=game.draw(dt,clock,mode==='loading'?'walk':mode,elapsed,x/norm,z/norm);
- if(mode==='loading'&&now-openedAt>1400){
+ if(!['letter','write'].includes(mode)||elapsed===dt)near=game.draw(dt,clock,mode==='loading'?'walk':mode,elapsed,x/norm,z/norm);
+ if(mode==='loading'&&now-openedAt>1470){
   loading.style.opacity='0';loading.style.pointerEvents='none';setMode('walk');
  }else if(mode==='walk'){
   act.disabled=!near;promptSanta(near?'✉  Write a Letter':'');
@@ -5256,7 +5337,7 @@ function animate(now){
   if(elapsed>2.03)setMode('throw');
  }else if(mode==='throw'){
   if(elapsed>4.52)setMode('reward');
-  else if(elapsed>3.1)promptSanta('');
+  else if(elapsed>2.72)promptSanta('');
   else if(elapsed>1.68)promptSanta('Santa has a gift for you!');
   else if(elapsed>1.17)promptSanta('');
  }
