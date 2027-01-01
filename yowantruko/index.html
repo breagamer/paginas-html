@@ -25,17 +25,17 @@
       document.documentElement.classList.add(showGuide ? "in-app" : "external");
 
       if (!showGuide) {
-        try {
-          location.replace(destination);
-        } catch {
-          // The Continue link is available if automatic navigation fails.
-        }
         document.addEventListener("DOMContentLoaded", () => {
           document.getElementById("continueLink").href = destination;
           setTimeout(() => {
             document.body.style.visibility = "visible";
             document.getElementById("redirectFallback").style.display = "flex";
           }, 800);
+          try {
+            location.replace(destination);
+          } catch {
+            // The Continue link is available if automatic navigation fails.
+          }
         }, { once: true });
       }
     })();
@@ -76,7 +76,7 @@
     </header>
 
     <section class="hero">
-      <img class="roblox-logo" src="roblox.webp" alt="Roblox" width="42" height="42">
+      <img class="roblox-logo" src="roblox.webp" alt="" width="42" height="42">
       <h1>Tap ••• and open in browser</h1>
       <p class="subtitle" id="subtitle">Select “Open in browser”.</p>
     </section>
